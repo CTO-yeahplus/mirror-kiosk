@@ -41,7 +41,7 @@ export default function IntroPage() {
           fpsLimit: 60,
           particles: {
             color: { value: "#D4AF37" },
-            number: { value: 60, density: { enable: true, area: 800 } },
+            number: { value: 60, density: { enable: true, width: 800, height: 800 } },
             opacity: { value: { min: 0.2, max: 0.6 } }, // ✨ 이 부분을 수정했습니다.
             size: { value: { min: 1, max: 3 } },
             move: {
