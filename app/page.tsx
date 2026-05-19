@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim"; // 성능 최적화를 위해 slim 사용
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function IntroPage() {
   const router = useRouter();
@@ -59,7 +60,13 @@ export default function IntroPage() {
       <div className="z-10 flex flex-col items-center">
         {/* 임시 호텔 로고 영역 */}
         <div className="w-64 h-64 border-4 border-[#D4AF37] rounded-full flex items-center justify-center mb-12">
-          <span className="text-[#D4AF37] text-3xl font-serif">HOTEL LOGO</span>
+          <Image 
+              src="/hotel-logo.png" 
+              alt="Hotel Logo" 
+              width={532} // 로고 크기에 맞게 조절
+              height={584} 
+              className="drop-shadow-md" // 배경이 밝아도 잘 보이도록 그림자 추가
+            />
         </div>
         
         <h1 className="text-white text-4xl font-light tracking-widest animate-pulse mt-8">
