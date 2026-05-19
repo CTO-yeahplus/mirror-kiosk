@@ -100,8 +100,8 @@ export default function FrameSelectPage() {
                 style={{
                   top: '12.5%',        // 200 / 1600
                   height: '66.5625%',  // (1265 - 200) / 1600
-                  left: '6%',          // X좌표 지정이 없어 좌우 여백 6%씩 임의 적용
-                  width: '88%'         // 중앙 정렬
+                  left: '0%',          // X좌표 지정이 없어 좌우 여백 6%씩 임의 적용
+                  width: '100%'         // 중앙 정렬
                 }}
               >
                 <img src={selectedPhoto} alt="선택된 사진" className="w-full h-full object-cover" />
