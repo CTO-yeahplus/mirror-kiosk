@@ -59,15 +59,13 @@ export default function IntroPage() {
       {/* 포그라운드 컨텐츠 (로고 및 안내문구) */}
       <div className="z-10 flex flex-col items-center">
         {/* 임시 호텔 로고 영역 */}
-        <div className="w-64 h-64 border-4 border-[#D4AF37] rounded-full flex items-center justify-center mb-12">
           <Image 
-              src="/hotel-logo.png" 
+              src="/frames/hotel-logo_w.png" 
               alt="Hotel Logo" 
               width={532} // 로고 크기에 맞게 조절
               height={584} 
               className="drop-shadow-md" // 배경이 밝아도 잘 보이도록 그림자 추가
             />
-        </div>
         
         <h1 className="text-white text-4xl font-light tracking-widest animate-pulse mt-8">
           화면을 터치하여 촬영을 시작하세요
