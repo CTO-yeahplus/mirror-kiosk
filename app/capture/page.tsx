@@ -3,9 +3,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { usePhotoStore } from "../../store/usePhotoStore"; // ✨ Zustand 스토어 불러오기
 
 export default function CapturePage() {
   const router = useRouter();
+  
+  // ✨ 스토어에서 사진 배열을 통째로 저장하는 setPhotos 함수 가져오기
+  const { setPhotos } = usePhotoStore(); 
   
   // DOM 요소 참조 (비디오 스트림 및 이미지 캡처용)
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -92,8 +96,8 @@ export default function CapturePage() {
               setTimeLeft(8);
               setPhase("countdown");
             } else {
-              // 두 장 모두 촬영 완료 -> 로컬 스토리지에 임시 저장 후 프레임 선택 화면으로 이동
-              localStorage.setItem("tempPhotos", JSON.stringify(newPhotos));
+              // ✨ 핵심 수정: 두 장 모두 촬영 완료 시 Zustand 스토어에 저장 후 화면 이동
+              setPhotos(newPhotos); 
               router.push("/frame-select");
             }
           }, 600); // 플래시 이펙트가 끝날 때쯤 실행되도록 딜레이
@@ -112,7 +116,7 @@ export default function CapturePage() {
   return (
       <div 
         suppressHydrationWarning 
-        className="relative w-screen h-screen bg-black overflow-hidden flex flex-col items-center..."
+        className="relative w-screen h-screen bg-black overflow-hidden flex flex-col items-center justify-center"
       >      
       {/* 웹캠 라이브 뷰 */}
       <video
