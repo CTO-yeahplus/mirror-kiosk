@@ -7,7 +7,7 @@ import { usePhotoStore } from "../../store/usePhotoStore";
 
 export default function PrintAdPage() {
   const router = useRouter();
-  const { photos, selectedFrame, clearStore } = usePhotoStore();
+  const { tempPhotos, selectedFrame, clearStore } = usePhotoStore();
   
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -16,7 +16,7 @@ export default function PrintAdPage() {
   const ads = ["/ads/ad1.mp4", "/ads/ad2.mp4"]; // public/ads/ 폴더에 영상 필요
 
   useEffect(() => {
-    if (photos.length === 0 || !selectedFrame) {
+    if (tempPhotos.length === 0 || !selectedFrame) {
       router.push("/");
       return;
     }
@@ -52,13 +52,13 @@ export default function PrintAdPage() {
 
     // 사진 1 로드 및 그리기
     const img1 = new Image();
-    img1.src = photos[0];
+    img1.src = tempPhotos[0];
     await img1.decode();
     ctx.drawImage(img1, 60, 90, 1080, 756); // 프레임 위치에 맞춰 조정 필요
 
     // 사진 2 로드 및 그리기
     const img2 = new Image();
-    img2.src = photos[1];
+    img2.src = tempPhotos[1];
     await img2.decode();
     ctx.drawImage(img2, 60, 954, 1080, 756);
 
