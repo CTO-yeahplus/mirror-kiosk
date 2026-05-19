@@ -32,11 +32,11 @@ const FRAME_CATEGORIES = [
 
 export default function FrameSelectPage() {
   const router = useRouter();
-  const { photos, selectedFrame, setSelectedFrame } = usePhotoStore();
+  const { tempPhotos, selectedFrame, setSelectedFrame } = usePhotoStore();
 
   // 페이지 진입 시 사진 데이터가 없으면 인트로로 돌려보냄 (비정상 접근 방지)
   useEffect(() => {
-    if (photos.length !== 2) {
+    if (tempPhotos.length !== 2) {
       alert("사진 데이터가 없습니다. 처음부터 다시 시도해주세요.");
       router.push("/");
     }
@@ -44,9 +44,9 @@ export default function FrameSelectPage() {
     if (!selectedFrame) {
       setSelectedFrame(FRAME_CATEGORIES[0].frames[0]);
     }
-  }, [photos, router, selectedFrame, setSelectedFrame]);
+  }, [tempPhotos, router, selectedFrame, setSelectedFrame]);
 
-  if (photos.length !== 2) return null;
+  if (tempPhotos.length !== 2) return null;
 
   const handlePrint = () => {
     if (!selectedFrame) return;
@@ -65,10 +65,10 @@ export default function FrameSelectPage() {
         <div className="relative w-[400px] h-[600px] bg-gray-200 shadow-xl border border-gray-300">
           {/* 촬영된 사진 2장 배치 */}
           <div className="absolute top-[5%] left-[5%] w-[90%] h-[42%] bg-black">
-            <img src={photos[0]} alt="컷 1" className="w-full h-full object-cover" />
+            <img src={tempPhotos[0]} alt="컷 1" className="w-full h-full object-cover" />
           </div>
           <div className="absolute bottom-[8%] left-[5%] w-[90%] h-[42%] bg-black">
-            <img src={photos[1]} alt="컷 2" className="w-full h-full object-cover" />
+            <img src={tempPhotos[1]} alt="컷 2" className="w-full h-full object-cover" />
           </div>
           
           {/* 선택된 프레임 오버레이 (가운데가 뚫린 투명 PNG) */}
